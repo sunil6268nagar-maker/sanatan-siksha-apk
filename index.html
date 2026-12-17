@@ -3,146 +3,309 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>सनातन शिक्षा - APK डाउनलोड करें</title>
+    <title>AI Sanatan Siksha – हर छात्र का अपना स्मार्ट AI शिक्षक</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700;800&display=swap" rel="stylesheet">
     <style>
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            font-family: 'Noto Sans Devanagari', sans-serif;
         }
         body {
-            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
-            min-height: 100vh;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            padding: 20px;
-            color: #333;
+            background: #f0f4f8;
+            color: #1f2937;
+            line-height: 1.6;
+        }
+        header {
+            background: linear-gradient(135deg, #1a237e 0%, #283593 60%, #00897b 100%);
+            color: #ffffff;
+            text-align: center;
+            padding: 56px 20px 64px;
+        }
+        .badge {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.18);
+            color: #ffd54f;
+            padding: 6px 16px;
+            border-radius: 24px;
+            font-size: 13px;
+            font-weight: 700;
+            margin-bottom: 16px;
+        }
+        header h1 {
+            font-size: 36px;
+            font-weight: 800;
+            margin-bottom: 10px;
+        }
+        header p {
+            font-size: 17px;
+            max-width: 680px;
+            margin: 0 auto 28px;
+            color: #e8eaf6;
+        }
+        .btn-download {
+            display: inline-block;
+            background: #ffd54f;
+            color: #1a237e;
+            text-decoration: none;
+            padding: 15px 34px;
+            border-radius: 32px;
+            font-size: 18px;
+            font-weight: 800;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+            transition: transform 0.2s, background 0.2s;
+        }
+        .btn-download:hover {
+            background: #ffca28;
+            transform: translateY(-2px);
+        }
+        .btn-share-page {
+            display: inline-block;
+            margin-top: 12px;
+            background: rgba(255, 255, 255, 0.16);
+            color: #ffffff;
+            text-decoration: none;
+            padding: 8px 20px;
+            border-radius: 24px;
+            font-size: 14px;
+            font-weight: 600;
+            border: 1px solid rgba(255, 255, 255, 0.4);
+        }
+        .meta-info {
+            margin-top: 14px;
+            font-size: 13px;
+            color: #c5cae9;
+        }
+        .container {
+            max-width: 1040px;
+            margin: 0 auto;
+            padding: 40px 18px;
+        }
+        .section-title {
+            text-align: center;
+            font-size: 26px;
+            font-weight: 800;
+            color: #1a237e;
+            margin-bottom: 8px;
+        }
+        .section-subtitle {
+            text-align: center;
+            color: #546e7a;
+            font-size: 15px;
+            margin-bottom: 30px;
+        }
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 18px;
         }
         .card {
             background: #ffffff;
-            max-width: 420px;
-            width: 100%;
-            border-radius: 20px;
-            padding: 30px 25px;
-            text-align: center;
-            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.25);
+            border-radius: 16px;
+            padding: 22px;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
+            border-top: 4px solid #1a237e;
         }
-        .logo {
-            width: 85px;
-            height: 85px;
-            background: linear-gradient(135deg, #ff7e00, #ffb300);
-            color: white;
-            font-size: 36px;
-            font-weight: bold;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            border-radius: 22px;
-            margin: 0 auto 18px;
-            box-shadow: 0 6px 15px rgba(255, 126, 0, 0.35);
+        .card.teal { border-top-color: #00897b; }
+        .card.orange { border-top-color: #e65100; }
+        .card.purple { border-top-color: #6a1b9a; }
+        .card .icon {
+            font-size: 30px;
+            margin-bottom: 10px;
         }
-        h1 {
-            font-size: 26px;
-            color: #1e3c72;
+        .card h3 {
+            font-size: 18px;
+            color: #111827;
             margin-bottom: 6px;
         }
-        .tagline {
+        .card p {
             font-size: 14px;
-            color: #666;
-            margin-bottom: 20px;
+            color: #4b5563;
         }
-        .badges {
+        .steps-box {
+            background: #ffffff;
+            border-radius: 16px;
+            padding: 28px;
+            margin-top: 40px;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
+        }
+        .steps-list {
+            list-style: none;
+            counter-reset: step-counter;
+        }
+        .steps-list li {
+            counter-increment: step-counter;
             display: flex;
+            align-items: flex-start;
+            margin-bottom: 16px;
+            font-size: 15px;
+        }
+        .steps-list li::before {
+            content: counter(step-counter);
+            background: #1a237e;
+            color: #ffffff;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
             justify-content: center;
-            gap: 10px;
-            margin-bottom: 22px;
-            flex-wrap: wrap;
-        }
-        .badge {
-            background: #eef2ff;
-            color: #1e3c72;
-            padding: 5px 12px;
-            border-radius: 20px;
-            font-size: 12px;
-            font-weight: 600;
-        }
-        .features {
-            text-align: left;
-            background: #f8f9fa;
-            padding: 15px 18px;
-            border-radius: 12px;
-            margin-bottom: 25px;
+            font-weight: 700;
             font-size: 14px;
-            line-height: 1.8;
-            color: #444;
+            margin-right: 12px;
+            flex-shrink: 0;
         }
-        .download-btn {
-            display: block;
-            width: 100%;
-            background: linear-gradient(135deg, #ff6b00, #ff9800);
-            color: white;
-            text-decoration: none;
-            padding: 15px;
-            border-radius: 12px;
+        .highlight-strip {
+            background: linear-gradient(90deg, #fff8e1, #e8f5e9);
+            border: 1px solid #ffe082;
+            border-radius: 14px;
+            padding: 20px;
+            margin-top: 32px;
+            text-align: center;
+        }
+        .highlight-strip h3 {
+            color: #bf360c;
             font-size: 18px;
-            font-weight: bold;
-            box-shadow: 0 8px 20px rgba(255, 107, 0, 0.35);
-            transition: transform 0.2s, box-shadow 0.2s;
+            margin-bottom: 6px;
         }
-        .download-btn:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 10px 25px rgba(255, 107, 0, 0.45);
+        .highlight-strip p {
+            font-size: 14px;
+            color: #37474f;
         }
-        .note {
-            margin-top: 18px;
-            font-size: 12px;
-            color: #777;
-            line-height: 1.5;
+        footer {
+            background: #1a237e;
+            color: #e8eaf6;
+            text-align: center;
+            padding: 26px 16px;
+            margin-top: 48px;
+            font-size: 14px;
         }
-        .footer {
-            margin-top: 20px;
-            font-size: 12px;
-            color: #999;
-            border-top: 1px solid #eee;
-            padding-top: 12px;
+        footer strong {
+            color: #ffd54f;
+        }
+        footer a {
+            color: #ffd54f;
+            text-decoration: none;
+        }
+        @media (max-width: 600px) {
+            header h1 { font-size: 28px; }
+            .btn-download { font-size: 16px; padding: 13px 26px; }
         }
     </style>
 </head>
 <body>
 
-    <div class="card">
-        <div class="logo">📚</div>
-        <h1>सनातन शिक्षा</h1>
-        <p class="tagline">कक्षा 6 से 12 तक के विद्यार्थियों के लिए स्मार्ट पढ़ाई</p>
+    <header>
+        <div class="badge">✨ कक्षा 6 से 12 + कॉलेज छात्रों के लिए | बिल्कुल मुफ्त</div>
+        <h1>🙏 AI सनातन शिक्षा</h1>
+        <p>हर छात्र का अपना स्मार्ट AI शिक्षक — अब फोटो खींचकर, बोलकर या टाइप करके कोई भी सवाल तुरंत हल करें, कॉपी जंचवाएं, मॉक टेस्ट दें और अपना सर्टिफिकेट पाएं।</p>
+        <a href="https://github.com/sunil6268nagar-maker/sanatan-siksha-apk/releases/download/v1.0/app-release.apk" class="btn-download">📥 APK डाउनलोड करें (Free)</a>
+        <br>
+        <a href="https://wa.me/?text=AI%20Sanatan%20Siksha%20%E0%A4%8F%E0%A4%AA%20%E0%A4%A1%E0%A4%BE%E0%A4%89%E0%A4%A8%E0%A4%B2%E0%A5%8B%E0%A4%A1%20%E0%A4%95%E0%A4%B0%E0%A5%87%E0%A4%82%3A%20https%3A%2F%2Fsunil6268nagar-maker.github.io%2Fsanatan-siksha-apk%2F" class="btn-share-page" target="_blank">📤 यह पेज WhatsApp पर शेयर करें</a>
+        <div class="meta-info">वर्ज़न: 1.0 &nbsp;|&nbsp; प्लेटफ़ॉर्म: Android (7.0 या ऊपर) &nbsp;|&nbsp; हिंदी & English Medium</div>
+    </header>
 
-        <div class="badges">
-            <span class="badge">संस्करण: v1.0</span>
-            <span class="badge">Android</span>
-            <span class="badge">100% मुफ़्त</span>
+    <div class="container">
+        <h2 class="section-title">ऐप के सभी शानदार फीचर्स</h2>
+        <p class="section-subtitle">पढ़ाई को आसान, मज़ेदार और परीक्षा के लिए तैयार बनाने वाले स्मार्ट टूल्स</p>
+
+        <div class="features-grid">
+            <div class="card">
+                <div class="icon">📷</div>
+                <h3>कैमरा स्कैन से सवाल हल</h3>
+                <p>किताब या नोटबुक के किसी भी सवाल की फोटो खींचकर क्रॉप करें और स्टेप-बाय-स्टेप साफ जवाब पाएं (बिना किसी उलझे $ चिह्न के)।</p>
+            </div>
+
+            <div class="card teal">
+                <div class="icon">🎙️</div>
+                <h3>वॉइस इनपुट और WhatsApp जैसा चैट</h3>
+                <p>टाइप करने का मन न हो तो माइक से बोलकर सवाल पूछें। साफ WhatsApp जैसी चैट स्क्रीन और कीबोर्ड के साथ स्मूथ टाइपिंग।</p>
+            </div>
+
+            <div class="card purple">
+                <div class="icon">💡</div>
+                <h3>आसान भाषा में समझें (ELI5)</h3>
+                <p>हर AI जवाब के नीचे दिए बटन से कठिन साइंस या गणित के टॉपिक को कहानी और रोज़मर्रा के देसी उदाहरणों से तुरंत समझें।</p>
+            </div>
+
+            <div class="card orange">
+                <div class="icon">✍️</div>
+                <h3>उत्तर की कॉपी जांचें (Answer Checker)</h3>
+                <p>अपनी नोटबुक में लिखा हुआ उत्तर फोटो खींचकर भेजें — AI एक बोर्ड टीचर की तरह 10 में से नंबर, गलतियाँ और सुधार बताएगा।</p>
+            </div>
+
+            <div class="card teal">
+                <div class="icon">🎯</div>
+                <h3>डेली क्विज़ & 15-मिनट मॉक टेस्ट</h3>
+                <p>अपनी कक्षा व विषय चुनकर 5-प्रश्न डेली क्विज़ या 10-प्रश्न का लाइव टाइमर वाला मॉक टेस्ट दें और तुरंत सही उत्तर व स्कोर देखें।</p>
+            </div>
+
+            <div class="card orange">
+                <div class="icon">🏆</div>
+                <h3>80%+ अंक पर सर्टिफिकेट</h3>
+                <p>क्विज़ या मॉक टेस्ट में 80% या अधिक नंबर लाने पर छात्र के नाम का सुंदर इमेज सर्टिफिकेट बनाएं और WhatsApp/Instagram पर शेयर करें।</p>
+            </div>
+
+            <div class="card">
+                <div class="icon">⚡</div>
+                <h3>फॉर्मूला बैंक / रिवीजन</h3>
+                <p>गणित, फिजिक्स, केमिस्ट्री और इंग्लिश ग्रामर के सभी महत्वपूर्ण सूत्र व नियम परीक्षा से पहले तेज़ी से दोहराएं।</p>
+            </div>
+
+            <div class="card purple">
+                <div class="icon">📅</div>
+                <h3>स्टडी टाइम-टेबल और एग्जाम प्लानर</h3>
+                <p>सिर्फ़ अपनी परीक्षा की तारीख डालें और AI से सुबह से रात तक का संतुलित स्टडी व रिवीजन टाइम-टेबल बनवाएं।</p>
+            </div>
+
+            <div class="card">
+                <div class="icon">🔥</div>
+                <h3>डेली स्टडी स्ट्रीक और ऑफलाइन सेव</h3>
+                <p>रोज़ पढ़ाई करके अपनी स्टडी स्ट्रीक बढ़ाएं और महत्वपूर्ण सवाल-जवाब को बिना इंटरनेट पढ़ने के लिए ऑफलाइन सेव करें।</p>
+            </div>
+
+            <div class="card teal">
+                <div class="icon">📤</div>
+                <h3>1-क्लिक कॉपी, शेयर & शॉर्ट नोट्स</h3>
+                <p>हर जवाब के नीचे 📋 कॉपी, 📤 WhatsApp शेयर, 📝 शॉर्ट नोट्स और ❓ 5 प्रैक्टिस प्रश्न के आसान बटन।</p>
+            </div>
+
+            <div class="card orange">
+                <div class="icon">📱</div>
+                <h3>आसान मोबाइल नंबर + पासवर्ड लॉगिन</h3>
+                <p>बिना किसी OTP झंझट के अपने नाम, 10 अंकों के मोबाइल नंबर और 6 अंकों के पासवर्ड से तुरंत अकाउंट बनाएं और लॉगिन करें।</p>
+            </div>
+
+            <div class="card purple">
+                <div class="icon">⚙️</div>
+                <h3>स्मार्ट ऑटो-रिट्राय (Stable AI)</h3>
+                <p>सर्वर व्यस्त होने पर ऐप अपने आप बैकअप AI मॉडल से जुड़कर दोबारा कोशिश करता है ताकि आपकी पढ़ाई न रुके।</p>
+            </div>
         </div>
 
-        <div class="features">
-            <div>✅ MP Board, CBSE और NCERT पाठ्यक्रम</div>
-            <div>✅ अध्याय-वार प्रश्न-उत्तर और मॉक टेस्ट</div>
-            <div>✅ पिछले वर्षों के बोर्ड पेपर (2020–2026)</div>
-            <div>✅ AI की मदद से तुरंत डाउट समाधान</div>
+        <div class="highlight-strip">
+            <h3>🎓 कक्षा 6, 7, 8, 9, 10, 11, 12 और कॉलेज / प्रतियोगी परीक्षा</h3>
+            <p>कभी भी ऊपर की पट्टी से अपनी कक्षा और माध्यम (हिंदी माध्यम या English Medium) एक क्लिक में बदलें।</p>
         </div>
 
-        <!-- नीचे href के अंदर अपनी असली GitHub APK डाउनलोड लिंक डालें -->
-        <a href="https://github.com/sunil6268nagar-maker/sanatan-siksha-apk/releases/download/v1.0/sanatan-siksha.apk" class="download-btn">
-            ⬇️ APK डाउनलोड करें
-        </a>
-
-        <p class="note">
-            इंस्टॉल करने के लिए फोन की सेटिंग्स में <b>"Unknown Sources"</b> (अज्ञात स्रोतों से इंस्टॉल) को चालू करें।
-        </p>
-
-        <div class="footer">
-            Developed by Sonu Nagar
+        <div class="steps-box">
+            <h2 class="section-title" style="margin-bottom: 20px;">मोबाइल में APK कैसे इंस्टॉल करें?</h2>
+            <ol class="steps-list">
+                <li>ऊपर दिए गए पीले <strong>"📥 APK डाउनलोड करें"</strong> बटन पर क्लिक करें।</li>
+                <li>डाउनलोड पूरा होने पर नोटिफिकेशन या <strong>Files / Downloads</strong> फोल्डर से <strong>app-release.apk</strong> फाइल पर टैप करें।</li>
+                <li>यदि <em>"Install from unknown sources"</em> की अनुमति मांगे, तो <strong>Settings > Allow from this source</strong> चालू कर दें।</li>
+                <li><strong>Install</strong> दबाएं और ऐप खोलकर अपना नाम, मोबाइल नंबर और पासवर्ड डालकर रजिस्टर करें!</li>
+            </ol>
         </div>
     </div>
+
+    <footer>
+        <p>© 2026 <strong>AI Sanatan Siksha</strong> &nbsp;|&nbsp; APK Created by <strong>Sonu Nagar</strong></p>
+        <p style="margin-top: 6px; font-size: 13px;">पेज लिंक: <a href="https://sunil6268nagar-maker.github.io/sanatan-siksha-apk/">https://sunil6268nagar-maker.github.io/sanatan-siksha-apk/</a></p>
+        <p style="margin-top: 6px; font-size: 12px; color: #c5cae9;">हर छात्र को सरल, स्मार्ट और मुफ्त शिक्षा देने के लिए समर्पित 🙏</p>
+    </footer>
 
 </body>
 </html>
